@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogiTrack Service API</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f1f5f9; color: #0f172a; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .card { background: white; border-radius: 16px; padding: 48px 56px; max-width: 540px; width: 90%; box-shadow: 0 4px 24px rgba(0,0,0,.1); text-align: center; }
+        .logo { font-size: 48px; margin-bottom: 16px; }
+        h1 { font-size: 28px; font-weight: 800; color: #2563eb; margin-bottom: 8px; }
+        .version { font-size: 13px; color: #94a3b8; margin-bottom: 32px; font-family: monospace; background: #f1f5f9; padding: 4px 12px; border-radius: 50px; display: inline-block; }
+        .links { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+        .link-btn { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 600; transition: transform .15s, box-shadow .15s; }
+        .link-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+        .link-btn.primary { background: #2563eb; color: white; }
+        .link-btn.secondary { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+        .link-btn.accent { background: #7c3aed; color: white; }
+        .link-btn span { font-size: 18px; }
+        .creds { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 20px; text-align: left; }
+        .creds-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #94a3b8; margin-bottom: 12px; }
+        .cred-row { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; }
+        .cred-key { color: #475569; }
+        code { font-family: monospace; background: #e2e8f0; padding: 2px 6px; border-radius: 4px; color: #2563eb; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="logo">📦</div>
+    <h1>LogiTrack Service</h1>
+    <div class="version" th:text="${version}">v1.0.0 · Spring Boot 3.2.3</div>
+
+    <div class="links">
+        <a href="/swagger-ui.html" class="link-btn primary">
+            Swagger UI <span>📖</span>
+        </a>
+        <a href="/h2-console" class="link-btn secondary">
+            H2 Database Console <span>🗄️</span>
+        </a>
+        <a href="/api-docs" class="link-btn accent">
+            OpenAPI JSON Spec <span>⚙️</span>
+        </a>
+    </div>
+
+    <div class="creds">
+        <div class="creds-title">Kredensial Default</div>
+        <div class="cred-row">
+            <span class="cred-key">Admin</span>
+            <span><code>admin</code> / <code>admin123</code></span>
+        </div>
+        <div class="cred-row">
+            <span class="cred-key">Operator</span>
+            <span><code>operator</code> / <code>operator123</code></span>
+        </div>
+        <div class="cred-row">
+            <span class="cred-key">H2 JDBC URL</span>
+            <span><code>jdbc:h2:mem:logitrackdb</code></span>
+        </div>
+    </div>
+</div>
+</body>
+</html>
